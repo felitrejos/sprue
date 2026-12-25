@@ -1,5 +1,5 @@
 import AppKit
-@testable import MacKit
+@testable import Sprue
 import Testing
 
 @MainActor

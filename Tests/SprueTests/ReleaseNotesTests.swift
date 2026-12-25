@@ -1,4 +1,4 @@
-import MacKit
+import Sprue
 import Testing
 
 struct ReleaseNotesTests {

@@ -4,19 +4,19 @@ import PackageDescription
 let strict: [SwiftSetting] = [.treatAllWarnings(as: .error)]
 
 let package = Package(
-    name: "mac-kit",
+    name: "Sprue",
     platforms: [.macOS(.v26)],
     products: [
-        .library(name: "MacKit", targets: ["MacKit"]),
-        .library(name: "MacKitUpdates", targets: ["MacKitUpdates"]),
+        .library(name: "Sprue", targets: ["Sprue"]),
+        .library(name: "SprueUpdates", targets: ["SprueUpdates"]),
     ],
     dependencies: [
         .package(url: "https://github.com/sparkle-project/Sparkle", exact: "2.11.1"),
     ],
     targets: [
-        .target(name: "MacKit", swiftSettings: strict),
-        .target(name: "MacKitUpdates", dependencies: ["MacKit", .product(name: "Sparkle", package: "Sparkle")], swiftSettings: strict),
-        .testTarget(name: "MacKitTests", dependencies: ["MacKit"], swiftSettings: strict),
-        .testTarget(name: "MacKitUpdatesTests", dependencies: ["MacKitUpdates"], swiftSettings: strict),
+        .target(name: "Sprue", swiftSettings: strict),
+        .target(name: "SprueUpdates", dependencies: ["Sprue", .product(name: "Sparkle", package: "Sparkle")], swiftSettings: strict),
+        .testTarget(name: "SprueTests", dependencies: ["Sprue"], swiftSettings: strict),
+        .testTarget(name: "SprueUpdatesTests", dependencies: ["SprueUpdates"], swiftSettings: strict),
     ]
 )

@@ -1,5 +1,5 @@
 import Combine
-import MacKit
+import Sprue
 internal import Sparkle
 
 /// Finds, downloads and installs new versions with Sparkle. An `UpdateView` shows its

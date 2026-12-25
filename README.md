@@ -1,7 +1,14 @@
-<h1 align="center">mac-kit</h1>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/icon-dark.png">
+    <img src="assets/icon-light.png" alt="Sprue's icon: a hobby knife across a model kit made of glass, with a window, a dial and a switch in its frame" width="160">
+  </picture>
+</p>
+
+<h1 align="center">Sprue</h1>
 
 <p align="center">
-  <b>The parts my Mac apps share.</b><br>
+  <b>A kit of parts for Mac apps.</b><br>
   A Settings window, a glass switch and Software Update, in SwiftUI.
 </p>
 
@@ -10,12 +17,13 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
 </p>
 
-mac-kit is a small component library. It looks the same in every app, and each
-app brings its own icon, art and words.
+A sprue is the frame a model kit comes in, with parts you cut out as you need
+them. This one is a small component library: its parts look the same in every
+app, and each app brings its own icon, art and words.
 
 ## What's inside
 
-**MacKit**
+**Sprue**
 
 - **A Settings window.** A glass window with cards, rows, sections and colored
   tiles, and a row to open the app at login.
@@ -24,10 +32,10 @@ app brings its own icon, art and words.
 - **Software Update.** What's new in a version, then how far along it is.
 - **Two-finger swipe.** Go back a page, with a tap from the trackpad halfway.
 
-**MacKitUpdates**
+**SprueUpdates**
 
 - **An updater.** It finds, downloads and installs new versions with
-  [Sparkle](https://sparkle-project.org), and shows them in MacKit's Software
+  [Sparkle](https://sparkle-project.org), and shows them in Sprue's Software
   Update. It's separate, so an app's tests can leave it out.
 
 ## Add it to an app
@@ -37,20 +45,20 @@ Pin an exact version, so an app only changes when you choose to update it. With
 
 ```yaml
 packages:
-  MacKit:
-    url: https://github.com/felitrejos/mac-kit
-    exactVersion: 0.1.0
+  Sprue:
+    url: https://github.com/felitrejos/sprue
+    exactVersion: 0.2.0
 targets:
   App:
     dependencies:
-      - package: MacKit
-        products: [MacKit, MacKitUpdates]
+      - package: Sprue
+        products: [Sprue, SprueUpdates]
 ```
 
 Then build a Settings window from its parts:
 
 ```swift
-import MacKit
+import Sprue
 import SwiftUI
 
 struct General: View {
@@ -73,7 +81,7 @@ struct General: View {
 }
 ```
 
-mac-kit needs macOS 26 or later.
+Sprue needs macOS 26 or later.
 
 ## Working on it
 
@@ -82,7 +90,7 @@ swift test
 ```
 
 To try a change in an app before releasing it, point the app at your copy with
-`path: ../mac-kit`. A release is a tag, with its changes in the
+`path: ../sprue`. A release is a tag, with its changes in the
 [changelog](CHANGELOG.md).
 
 ## License

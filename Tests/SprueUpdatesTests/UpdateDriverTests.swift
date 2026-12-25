@@ -1,7 +1,7 @@
 import Foundation
-import MacKit
-@testable import MacKitUpdates
 import Sparkle
+import Sprue
+@testable import SprueUpdates
 import Testing
 
 @MainActor

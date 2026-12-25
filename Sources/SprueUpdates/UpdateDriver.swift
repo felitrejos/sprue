@@ -1,4 +1,4 @@
-import MacKit
+import Sprue
 internal import Sparkle
 
 /// Turns what Sparkle says into the steps of an update.

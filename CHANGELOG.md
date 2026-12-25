@@ -1,6 +1,11 @@
 # Changelog
 
-What changed in each version of mac-kit.
+What changed in each version of Sprue.
+
+## 0.2.0, unreleased
+
+- The library is now called Sprue. It was MacKit: import `Sprue` and `SprueUpdates` instead of
+  `MacKit` and `MacKitUpdates`.
 
 ## 0.1.0, 25 December 2026
 

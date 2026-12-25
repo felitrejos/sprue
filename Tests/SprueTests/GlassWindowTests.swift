@@ -1,5 +1,5 @@
 import AppKit
-import MacKit
+import Sprue
 import SwiftUI
 import Testing
 
