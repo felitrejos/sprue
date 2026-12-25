@@ -2,6 +2,11 @@
 
 What changed in each version of Sprue.
 
+## 0.3.0, unreleased
+
+- The repository is now also a Claude Code plugin, with seven skills for making Mac apps and a starter
+  menu bar app.
+
 ## 0.2.0, 25 December 2026
 
 - The library is now called Sprue. It was MacKit: import `Sprue` and `SprueUpdates` instead of

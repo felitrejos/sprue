@@ -93,6 +93,25 @@ window.makeKeyAndOrderFront(nil)
 in `UpdateView`. Set `SUFeedURL` and `SUPublicEDKey` in your app's Info.plist,
 as described in [Sparkle's documentation](https://sparkle-project.org/documentation/).
 
+## Skills
+
+The repository is also a [Claude Code](https://code.claude.com) plugin with
+skills for making Mac apps. To install it, run this in Claude Code:
+
+```
+/plugin install sprue --marketplace felitrejos/sprue
+```
+
+| Skill | Use it to |
+| --- | --- |
+| `new-mac-app` | Plan an app and start it from a template |
+| `mac-app-icon` | Make an app icon and a menu bar icon |
+| `mac-design` | Design windows, panels, motion and haptics |
+| `mac-writing` | Write labels, a README and release notes |
+| `mac-apis` | Choose an API and check that it exists |
+| `mac-swift` | Write and test the code |
+| `mac-performance` | Measure and lower CPU, energy and memory use |
+
 ## Development
 
 Run the tests with `swift test`. Changes are listed in the

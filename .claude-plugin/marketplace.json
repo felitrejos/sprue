@@ -1,0 +1,17 @@
+{
+  "name": "sprue",
+  "description": "Components and skills for macOS apps",
+  "owner": {
+    "name": "felitrejos",
+    "url": "https://github.com/felitrejos"
+  },
+  "plugins": [
+    {
+      "name": "sprue",
+      "description": "Skills for making Mac apps, with a starter app",
+      "source": "./",
+      "category": "development",
+      "tags": ["macos", "swiftui", "appkit", "design", "icons"]
+    }
+  ]
+}
