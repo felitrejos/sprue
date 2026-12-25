@@ -7,7 +7,6 @@ final class UpdateDriver: NSObject, SPUUserDriver {
     private static let downloadShare = 0.9
 
     private let app: String
-    private let version: String
     private let status: UpdateStatus
     private let show: (_ focused: Bool) -> Void
     private let close: () -> Void
@@ -15,9 +14,8 @@ final class UpdateDriver: NSObject, SPUUserDriver {
     private var received: UInt64 = 0
     private var quitAgain: (() -> Void)?
 
-    init(app: String, version: String, status: UpdateStatus, show: @escaping (_ focused: Bool) -> Void, close: @escaping () -> Void) {
+    init(app: String, status: UpdateStatus, show: @escaping (_ focused: Bool) -> Void, close: @escaping () -> Void) {
         self.app = app
-        self.version = version
         self.status = status
         self.show = show
         self.close = close
@@ -59,7 +57,7 @@ final class UpdateDriver: NSObject, SPUUserDriver {
         let reason = (error.userInfo[SPUNoUpdateFoundReasonKey] as? NSNumber).flatMap { SPUNoUpdateFoundReason(rawValue: $0.int32Value) }
         switch reason {
         case .onLatestVersion, .onNewerThanLatestVersion:
-            tell("\(app) is up to date", "You have \(version), the newest version.", acknowledgement)
+            tell("\(app) is up to date", "You have \(status.version), the newest version.", acknowledgement)
         default:
             tell(error.localizedDescription, error.localizedRecoverySuggestion ?? "", acknowledgement)
         }

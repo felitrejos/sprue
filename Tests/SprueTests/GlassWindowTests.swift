@@ -20,6 +20,9 @@ struct GlassWindowTests {
         window.setFrameOrigin(NSPoint(x: window.frame.minX, y: floor + 20))
         window.resize(to: CGSize(width: 440, height: 500))
         #expect(window.frame.minY == floor)
+        window.setFrameOrigin(NSPoint(x: window.frame.minX, y: floor - 60))
+        window.resize(to: window.frame.size)
+        #expect(window.frame.minY == floor - 60, "It stays where it was dragged")
     }
 
     @Test func tintsAllOfItBehindSmallContent() throws {

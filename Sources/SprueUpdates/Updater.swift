@@ -4,6 +4,8 @@ internal import Sparkle
 
 /// Finds, downloads and installs new versions with Sparkle. An `UpdateView` shows its
 /// ``status``. What's new are the lines that start with `- ` in the appcast's notes.
+///
+/// The app's Info.plist needs Sparkle's `SUFeedURL` and `SUPublicEDKey`.
 @MainActor
 public final class Updater: Updates {
     /// The update to show.
@@ -17,7 +19,7 @@ public final class Updater: Updates {
     ///   - show: Shows the window, in front if `focused`.
     ///   - close: Closes it.
     public init(app: String, show: @escaping (_ focused: Bool) -> Void, close: @escaping () -> Void) {
-        driver = UpdateDriver(app: app, version: appVersion, status: status, show: show, close: close)
+        driver = UpdateDriver(app: app, status: status, show: show, close: close)
         updater = SPUUpdater(hostBundle: .main, applicationBundle: .main, userDriver: driver, delegate: nil)
         canCheckChanges = updater.publisher(for: \.canCheckForUpdates).sink { [status] in status.canCheck = $0 }
     }

@@ -53,11 +53,13 @@ public final class UpdateStatus {
     public package(set) var step: UpdateStep
     /// How much of the update is done, from 0 to 1.
     public var progress = 0.0
+    package let version: String
     package var canCheck = false
 
-    /// Starts at `step`, such as one to preview.
-    public init(step: UpdateStep) {
+    /// Starts at `step`, such as one to preview, for an app that's at `version`.
+    public init(step: UpdateStep, version: String = appVersion) {
         self.step = step
+        self.version = version
     }
 }
 
@@ -166,7 +168,7 @@ public struct UpdateView<Backdrop: View>: View {
 
     private var detail: String {
         switch status.step {
-        case .checking, .found: "You have \(appVersion)."
+        case .checking, .found: "You have \(status.version)."
         case .updating: "It reopens when it\u{2019}s done."
         case .message(_, let detail, _): detail
         }

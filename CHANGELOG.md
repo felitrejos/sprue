@@ -2,10 +2,12 @@
 
 What changed in each version of Sprue.
 
-## 0.2.0, unreleased
+## 0.2.0, 25 December 2026
 
 - The library is now called Sprue. It was MacKit: import `Sprue` and `SprueUpdates` instead of
   `MacKit` and `MacKitUpdates`.
+- `UpdateStatus` takes the version to show, so previews and tests can choose one.
+- The app's icon in Software Update is exactly the size asked for.
 
 ## 0.1.0, 25 December 2026
 

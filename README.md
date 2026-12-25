@@ -8,8 +8,7 @@
 <h1 align="center">Sprue</h1>
 
 <p align="center">
-  <b>A kit of parts for Mac apps.</b><br>
-  A Settings window, a glass switch and Software Update, in SwiftUI.
+  <b>Components for Mac apps, in SwiftUI.</b>
 </p>
 
 <p align="center">
@@ -18,8 +17,8 @@
 </p>
 
 A sprue is the frame a model kit comes in, with parts you cut out as you need
-them. This one is a small component library: its parts look the same in every
-app, and each app brings its own icon, art and words.
+them. This one is a component library: its parts look the same in every app,
+and each app brings its own icon, art and words.
 
 ## What's inside
 
@@ -36,7 +35,8 @@ app, and each app brings its own icon, art and words.
 
 - **An updater.** It finds, downloads and installs new versions with
   [Sparkle](https://sparkle-project.org), and shows them in Sprue's Software
-  Update. It's separate, so an app's tests can leave it out.
+  Update. It's separate, so an app's tests can leave it out. The app's
+  Info.plist needs Sparkle's `SUFeedURL` and `SUPublicEDKey`.
 
 ## Add it to an app
 

@@ -13,7 +13,7 @@ public struct AppIcon: View {
         Image(nsImage: NSApp.applicationIconImage)
             .resizable()
             .interpolation(.high)
-            .frame(width: side * 39 / 32, height: side * 39 / 32)
+            .frame(width: side * 1024 / 824, height: side * 1024 / 824)
             .frame(width: side, height: side)
             .accessibilityHidden(true)
     }

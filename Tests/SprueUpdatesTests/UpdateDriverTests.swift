@@ -7,11 +7,11 @@ import Testing
 @MainActor
 struct UpdateDriverTests {
     private let window = Window()
-    private let status = UpdateStatus(step: .updating(cancel: nil))
+    private let status = UpdateStatus(step: .updating(cancel: nil), version: "2.0")
     private let driver: UpdateDriver
 
     init() {
-        driver = UpdateDriver(app: "Radio", version: "2.0", status: status, show: { [window] in window.shown.append($0) }, close: { [window] in window.closes += 1 })
+        driver = UpdateDriver(app: "Radio", status: status, show: { [window] in window.shown.append($0) }, close: { [window] in window.closes += 1 })
     }
 
     @Test func looksForUpdatesByItselfAndInFrontWhenAsked() {
