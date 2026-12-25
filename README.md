@@ -8,91 +8,96 @@
 <h1 align="center">Sprue</h1>
 
 <p align="center">
-  <b>Components for Mac apps, in SwiftUI.</b>
+  <b>Components for macOS apps.</b>
 </p>
 
 <p align="center">
+  <a href="https://github.com/felitrejos/sprue/actions/workflows/ci.yml"><img src="https://github.com/felitrejos/sprue/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <img src="https://img.shields.io/badge/macOS-26%2B-black" alt="macOS 26+">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
 </p>
 
-A sprue is the frame a model kit comes in, with parts you cut out as you need
-them. This one is a component library: its parts look the same in every app,
-and each app brings its own icon, art and words.
+Sprue is a Swift package of components for macOS apps, built with SwiftUI and
+AppKit.
 
-## What's inside
+## Requirements
 
-**Sprue**
+- macOS 26 or later
+- Xcode 27 or later
 
-- **A Settings window.** A glass window with cards, rows, sections and colored
-  tiles, and a row to open the app at login.
-- **A switch.** Click it, drag it or press the space bar. It works in SwiftUI
-  and AppKit.
-- **Software Update.** What's new in a version, then how far along it is.
-- **Two-finger swipe.** Go back a page, with a tap from the trackpad halfway.
+Sprue uses private macOS APIs for window corners and haptic feedback, so it isn't
+suitable for apps on the Mac App Store.
 
-**SprueUpdates**
+## Installation
 
-- **An updater.** It finds, downloads and installs new versions with
-  [Sparkle](https://sparkle-project.org), and shows them in Sprue's Software
-  Update. It's separate, so an app's tests can leave it out. The app's
-  Info.plist needs Sparkle's `SUFeedURL` and `SUPublicEDKey`.
+In Xcode, choose **File > Add Package Dependencies** and enter:
 
-## Add it to an app
-
-Pin an exact version, so an app only changes when you choose to update it. With
-[XcodeGen](https://github.com/yonaskolb/XcodeGen), in `project.yml`:
-
-```yaml
-packages:
-  Sprue:
-    url: https://github.com/felitrejos/sprue
-    exactVersion: 0.2.0
-targets:
-  App:
-    dependencies:
-      - package: Sprue
-        products: [Sprue, SprueUpdates]
+```
+https://github.com/felitrejos/sprue
 ```
 
-Then build a Settings window from its parts:
+Or add it to your `Package.swift`:
+
+```swift
+dependencies: [
+    .package(url: "https://github.com/felitrejos/sprue", exact: "0.2.0")
+]
+```
+
+The package has two products:
+
+- `Sprue`: the components.
+- `SprueUpdates`: app updates with [Sparkle](https://sparkle-project.org). Add
+  it only if your app needs them.
+
+## Usage
 
 ```swift
 import Sprue
 import SwiftUI
 
-struct General: View {
-    @AppStorage("sound") private var sound = true
+struct GeneralSettings: View {
+    @AppStorage("playSounds") private var playSounds = true
 
     var body: some View {
         SettingCard {
             LoginItem()
-            SettingRow(title: "Play a sound") {
-                SettingSwitch(title: "Play a sound", isOn: $sound)
+            SettingRow(title: "Play sounds") {
+                SettingSwitch(title: "Play sounds", isOn: $playSounds)
             }
         }
         .padding(40)
     }
 }
 
-@MainActor func openSettings() {
-    let window = GlassWindow(size: CGSize(width: 480, height: 200), content: General())
-    window.makeKeyAndOrderFront(nil)
-}
+let window = GlassWindow(size: CGSize(width: 480, height: 200), content: GeneralSettings())
+window.makeKeyAndOrderFront(nil)
 ```
 
-Sprue needs macOS 26 or later.
+## Components
 
-## Working on it
+| Component | Description |
+| --- | --- |
+| `GlassWindow` | An `NSWindow` with a glass background and SwiftUI content |
+| `SettingSection`, `SettingCard`, `SettingRow` | The layout of a settings page |
+| `SettingValue`, `SymbolTile` | A value and an icon for a row |
+| `SettingSwitch` | A glass switch |
+| `GlassSwitch` | The same switch for AppKit |
+| `LoginItem` | An "Open at login" setting |
+| `AppIcon` | The app's icon at any size |
+| `UpdateView` | The content of a software update window |
+| `Swipe` | A two-finger swipe to go back |
+| `Trackpad` | Haptic feedback |
 
-```sh
-swift test
-```
+`SprueUpdates` adds `Updater`, which finds and installs updates and shows them
+in `UpdateView`. Set `SUFeedURL` and `SUPublicEDKey` in your app's Info.plist,
+as described in [Sparkle's documentation](https://sparkle-project.org/documentation/).
 
-To try a change in an app before releasing it, point the app at your copy with
-`path: ../sprue`. A release is a tag, with its changes in the
+## Development
+
+Run the tests with `swift test`. Changes are listed in the
 [changelog](CHANGELOG.md).
 
 ## License
 
-[MIT](LICENSE)
+Sprue is available under the [MIT license](LICENSE).
