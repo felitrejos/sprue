@@ -1,0 +1,49 @@
+# XcodeGen spec for the whole app. Run `xcodegen generate` to make __APP__.xcodeproj.
+name: __APP__
+options:
+  deploymentTarget:
+    macOS: "26.0"
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_TREAT_WARNINGS_AS_ERRORS: YES
+    CODE_SIGN_IDENTITY: "-"
+    CODE_SIGN_STYLE: Manual
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: $(MARKETING_VERSION)
+packages:
+  Sprue:
+    url: https://github.com/felitrejos/sprue
+    exactVersion: __SPRUE__
+targets:
+  __APP__:
+    type: application
+    platform: macOS
+    sources: [Sources/App]
+    dependencies:
+      - package: Sprue
+        product: Sprue
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: __BUNDLE__
+        INFOPLIST_FILE: Resources/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        ENABLE_HARDENED_RUNTIME: YES
+    scheme:
+      testTargets: [__APP__Tests]
+  # Compiles the app's code instead of running inside it, so a test run never opens the app or
+  # touches its settings.
+  __APP__Tests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - Tests/AppTests
+      - path: Sources/App
+        excludes: [Main.swift]
+    dependencies:
+      - package: Sprue
+        product: Sprue
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: __BUNDLE__.tests
+        GENERATE_INFOPLIST_FILE: YES
